@@ -10,6 +10,7 @@
 |---|---|
 | [設計提案書 v1.0](docs/design/00-design-proposal.md) | 全体設計（承認済み） |
 | [Phase 1A 報告書](docs/reports/phase-1a-report.md) | 実装・検証結果・残課題・次の費用 |
+| [屋内マップ試作（12/5）](docs/reports/indoor-prototype-report.md) | MapLibre・屋外地図＋屋内フロア図・複数階経路・現在地補正の比較（`apps/indoor-prototype`） |
 | [デザイン・機能の刷新（11/18）](docs/reports/redesign-2026-11-18.md) | Apple/Google マップ上の屋内図、施設外の機能、2フロアのサンプル施設 |
 | [G1 判断材料](docs/decisions/G1-apple-developer-and-beacons.md) | Apple Developer 登録・BLE発信機 |
 | [Windows 開発環境の準備](docs/setup/01-windows-setup.md) | Node.js / Git / VS Code、iPhone（Expo Go）での表示 |
@@ -21,6 +22,7 @@
 | フォルダ | 内容 |
 |---|---|
 | `apps/mobile` | 利用者アプリ（React Native + Expo） |
+| `apps/indoor-prototype` | 屋内マップの試作（MapLibre、施設データはファイルで追加） |
 | `packages/core` | 共通ロジック（経路探索 A*、規制情報の鮮度判定、検索、送信キュー、オフライン同期、座標変換） |
 | `packages/sample-data` | 【サンプル】架空の施設データ（実在の施設ではありません） |
 | `supabase` | DB定義（migrations）・サンプルデータ（seed.sql）・権限テスト（tests） |

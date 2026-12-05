@@ -8,10 +8,11 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "npm run test --workspace @facility-nav/core && npm run test --workspace @facility-nav/sample-data",
+    "test": "npm run test --workspace @facility-nav/core && npm run test --workspace @facility-nav/sample-data && npm run test --workspace indoor-prototype",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "gen:seed": "node packages/sample-data/scripts/generate-seed.mjs",
-    "mobile": "npm run start --workspace mobile"
+    "mobile": "npm run start --workspace mobile",
+    "prototype": "npm run web --workspace indoor-prototype"
   },
   "engines": {
     "node": ">=22"

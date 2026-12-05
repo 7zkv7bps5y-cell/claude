@@ -35,6 +35,14 @@ jobs:
         run: |
           npx expo export --platform web --output-dir /tmp/web-dist
           npx expo export --platform ios --output-dir /tmp/ios-dist
+      - name: 屋内マップ試作のビルド確認（Web / iOS 向けバンドル）
+        working-directory: apps/indoor-prototype
+        env:
+          EXPO_OFFLINE: '1'
+        run: |
+          node scripts/pack-facilities.mjs
+          npx expo export --platform web --output-dir /tmp/proto-web
+          npx expo export --platform ios --output-dir /tmp/proto-ios
 
   database:
     name: データベース定義と権限のテスト

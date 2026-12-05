@@ -1,0 +1,1418 @@
+{
+ "nodes": [
+  {
+   "id": "B1-c1",
+   "floor": "B1",
+   "coord": [
+    139.3985111,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "B1-c10",
+   "floor": "B1",
+   "coord": [
+    139.3986106,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "B1-c30",
+   "floor": "B1",
+   "coord": [
+    139.3988319,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "B1-c45",
+   "floor": "B1",
+   "coord": [
+    139.3989978,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "B1-c50",
+   "floor": "B1",
+   "coord": [
+    139.3990531,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "B1-c55",
+   "floor": "B1",
+   "coord": [
+    139.3991084,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "B1-c70",
+   "floor": "B1",
+   "coord": [
+    139.3992744,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "B1-c90",
+   "floor": "B1",
+   "coord": [
+    139.3994956,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "B1-c99",
+   "floor": "B1",
+   "coord": [
+    139.3995952,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "B1-N1-door",
+   "floor": "B1",
+   "coord": [
+    139.3986106,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "B1-N1-room",
+   "floor": "B1",
+   "coord": [
+    139.3986106,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "B1-N1",
+   "name": "スーパー・サンプル"
+  },
+  {
+   "id": "B1-N2-door",
+   "floor": "B1",
+   "coord": [
+    139.3988319,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "B1-N2-room",
+   "floor": "B1",
+   "coord": [
+    139.3988319,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "B1-N2",
+   "name": "ベーカリー・テスト"
+  },
+  {
+   "id": "B1-N3-door",
+   "floor": "B1",
+   "coord": [
+    139.3992744,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "B1-N3-room",
+   "floor": "B1",
+   "coord": [
+    139.3992744,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "B1-N3",
+   "name": "ドラッグ・モック"
+  },
+  {
+   "id": "B1-N4-door",
+   "floor": "B1",
+   "coord": [
+    139.3994956,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "B1-N4-room",
+   "floor": "B1",
+   "coord": [
+    139.3994956,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "B1-N4",
+   "name": "コンビニ・デモ"
+  },
+  {
+   "id": "B1-S1-door",
+   "floor": "B1",
+   "coord": [
+    139.3986106,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "B1-S1-room",
+   "floor": "B1",
+   "coord": [
+    139.3986106,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "B1-S1",
+   "name": "駅前案内所（架空）"
+  },
+  {
+   "id": "B1-S2-door",
+   "floor": "B1",
+   "coord": [
+    139.3988319,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "B1-S2-room",
+   "floor": "B1",
+   "coord": [
+    139.3988319,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "B1-S2",
+   "name": "コインロッカー"
+  },
+  {
+   "id": "B1-S3-door",
+   "floor": "B1",
+   "coord": [
+    139.3992744,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "B1-S3-room",
+   "floor": "B1",
+   "coord": [
+    139.3992744,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "B1-S3",
+   "name": "花屋・ダミー"
+  },
+  {
+   "id": "B1-S4-door",
+   "floor": "B1",
+   "coord": [
+    139.3994956,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "B1-S4-room",
+   "floor": "B1",
+   "coord": [
+    139.3994956,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "B1-S4",
+   "name": "カフェ・サンプル"
+  },
+  {
+   "id": "B1-esc-up",
+   "floor": "B1",
+   "coord": [
+    139.3989978,
+    35.704774
+   ],
+   "type": "escalator",
+   "name": "上りエスカレーター"
+  },
+  {
+   "id": "B1-ev",
+   "floor": "B1",
+   "coord": [
+    139.3990531,
+    35.7048683
+   ],
+   "type": "elevator",
+   "name": "エレベーター"
+  },
+  {
+   "id": "B1-esc-down",
+   "floor": "B1",
+   "coord": [
+    139.3991084,
+    35.704774
+   ],
+   "type": "escalator",
+   "name": "下りエスカレーター"
+  },
+  {
+   "id": "B1-stairs",
+   "floor": "B1",
+   "coord": [
+    139.3989978,
+    35.7046347
+   ],
+   "type": "stairs",
+   "name": "階段"
+  },
+  {
+   "id": "B1-toilet",
+   "floor": "B1",
+   "coord": [
+    139.3991084,
+    35.7045898
+   ],
+   "type": "toilet",
+   "name": "トイレ"
+  },
+  {
+   "id": "B1-entrance-station",
+   "floor": "B1",
+   "coord": [
+    139.3985,
+    35.7047246
+   ],
+   "type": "entrance",
+   "name": "駅直結口（B1）"
+  },
+  {
+   "id": "B1-gate",
+   "floor": "B1",
+   "coord": [
+    139.3980575,
+    35.7047246
+   ],
+   "type": "entrance",
+   "name": "さんぷる駅 改札（架空）"
+  },
+  {
+   "id": "1F-c1",
+   "floor": "1F",
+   "coord": [
+    139.3985111,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "1F-c10",
+   "floor": "1F",
+   "coord": [
+    139.3986106,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "1F-c30",
+   "floor": "1F",
+   "coord": [
+    139.3988319,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "1F-c45",
+   "floor": "1F",
+   "coord": [
+    139.3989978,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "1F-c50",
+   "floor": "1F",
+   "coord": [
+    139.3990531,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "1F-c55",
+   "floor": "1F",
+   "coord": [
+    139.3991084,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "1F-c70",
+   "floor": "1F",
+   "coord": [
+    139.3992744,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "1F-c90",
+   "floor": "1F",
+   "coord": [
+    139.3994956,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "1F-c99",
+   "floor": "1F",
+   "coord": [
+    139.3995952,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "1F-N1-door",
+   "floor": "1F",
+   "coord": [
+    139.3986106,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "1F-N1-room",
+   "floor": "1F",
+   "coord": [
+    139.3986106,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "1F-N1",
+   "name": "書店・テスト"
+  },
+  {
+   "id": "1F-N2-door",
+   "floor": "1F",
+   "coord": [
+    139.3988319,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "1F-N2-room",
+   "floor": "1F",
+   "coord": [
+    139.3988319,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "1F-N2",
+   "name": "雑貨・モック"
+  },
+  {
+   "id": "1F-N3-door",
+   "floor": "1F",
+   "coord": [
+    139.3992744,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "1F-N3-room",
+   "floor": "1F",
+   "coord": [
+    139.3992744,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "1F-N3",
+   "name": "ファッション・デモ"
+  },
+  {
+   "id": "1F-N4-door",
+   "floor": "1F",
+   "coord": [
+    139.3994956,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "1F-N4-room",
+   "floor": "1F",
+   "coord": [
+    139.3994956,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "1F-N4",
+   "name": "靴・サンプル"
+  },
+  {
+   "id": "1F-S1-door",
+   "floor": "1F",
+   "coord": [
+    139.3986106,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "1F-S1-room",
+   "floor": "1F",
+   "coord": [
+    139.3986106,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "1F-S1",
+   "name": "銀行ATM（架空）"
+  },
+  {
+   "id": "1F-S2-door",
+   "floor": "1F",
+   "coord": [
+    139.3988319,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "1F-S2-room",
+   "floor": "1F",
+   "coord": [
+    139.3988319,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "1F-S2",
+   "name": "携帯ショップ・ダミー"
+  },
+  {
+   "id": "1F-S3-door",
+   "floor": "1F",
+   "coord": [
+    139.3992744,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "1F-S3-room",
+   "floor": "1F",
+   "coord": [
+    139.3992744,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "1F-S3",
+   "name": "眼鏡・テスト"
+  },
+  {
+   "id": "1F-S4-door",
+   "floor": "1F",
+   "coord": [
+    139.3994956,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "1F-S4-room",
+   "floor": "1F",
+   "coord": [
+    139.3994956,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "1F-S4",
+   "name": "インフォメーション"
+  },
+  {
+   "id": "1F-esc-up",
+   "floor": "1F",
+   "coord": [
+    139.3989978,
+    35.704774
+   ],
+   "type": "escalator",
+   "name": "上りエスカレーター"
+  },
+  {
+   "id": "1F-ev",
+   "floor": "1F",
+   "coord": [
+    139.3990531,
+    35.7048683
+   ],
+   "type": "elevator",
+   "name": "エレベーター"
+  },
+  {
+   "id": "1F-esc-down",
+   "floor": "1F",
+   "coord": [
+    139.3991084,
+    35.704774
+   ],
+   "type": "escalator",
+   "name": "下りエスカレーター"
+  },
+  {
+   "id": "1F-stairs",
+   "floor": "1F",
+   "coord": [
+    139.3989978,
+    35.7046347
+   ],
+   "type": "stairs",
+   "name": "階段"
+  },
+  {
+   "id": "1F-toilet",
+   "floor": "1F",
+   "coord": [
+    139.3991084,
+    35.7045898
+   ],
+   "type": "toilet",
+   "name": "トイレ"
+  },
+  {
+   "id": "1F-entrance-west",
+   "floor": "1F",
+   "coord": [
+    139.3984668,
+    35.7047246
+   ],
+   "type": "entrance",
+   "name": "西口（1F）"
+  },
+  {
+   "id": "1F-entrance-east",
+   "floor": "1F",
+   "coord": [
+    139.3996394,
+    35.7047246
+   ],
+   "type": "entrance",
+   "name": "東口（1F）"
+  },
+  {
+   "id": "2F-c1",
+   "floor": "2F",
+   "coord": [
+    139.3985111,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "2F-c10",
+   "floor": "2F",
+   "coord": [
+    139.3986106,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "2F-c30",
+   "floor": "2F",
+   "coord": [
+    139.3988319,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "2F-c45",
+   "floor": "2F",
+   "coord": [
+    139.3989978,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "2F-c50",
+   "floor": "2F",
+   "coord": [
+    139.3990531,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "2F-c55",
+   "floor": "2F",
+   "coord": [
+    139.3991084,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "2F-c70",
+   "floor": "2F",
+   "coord": [
+    139.3992744,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "2F-c90",
+   "floor": "2F",
+   "coord": [
+    139.3994956,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "2F-c99",
+   "floor": "2F",
+   "coord": [
+    139.3995952,
+    35.7047246
+   ],
+   "type": "corridor"
+  },
+  {
+   "id": "2F-N1-door",
+   "floor": "2F",
+   "coord": [
+    139.3986106,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "2F-N1-room",
+   "floor": "2F",
+   "coord": [
+    139.3986106,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "2F-N1",
+   "name": "レストラン・サンプル"
+  },
+  {
+   "id": "2F-N2-door",
+   "floor": "2F",
+   "coord": [
+    139.3988319,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "2F-N2-room",
+   "floor": "2F",
+   "coord": [
+    139.3988319,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "2F-N2",
+   "name": "ラーメン・テスト"
+  },
+  {
+   "id": "2F-N3-door",
+   "floor": "2F",
+   "coord": [
+    139.3992744,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "2F-N3-room",
+   "floor": "2F",
+   "coord": [
+    139.3992744,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "2F-N3",
+   "name": "クリニック・モック（架空）"
+  },
+  {
+   "id": "2F-N4-door",
+   "floor": "2F",
+   "coord": [
+    139.3994956,
+    35.7047695
+   ],
+   "type": "door"
+  },
+  {
+   "id": "2F-N4-room",
+   "floor": "2F",
+   "coord": [
+    139.3994956,
+    35.7048593
+   ],
+   "type": "room",
+   "room": "2F-N4",
+   "name": "歯科・デモ（架空）"
+  },
+  {
+   "id": "2F-S1-door",
+   "floor": "2F",
+   "coord": [
+    139.3986106,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "2F-S1-room",
+   "floor": "2F",
+   "coord": [
+    139.3986106,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "2F-S1",
+   "name": "学習塾・ダミー"
+  },
+  {
+   "id": "2F-S2-door",
+   "floor": "2F",
+   "coord": [
+    139.3988319,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "2F-S2-room",
+   "floor": "2F",
+   "coord": [
+    139.3988319,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "2F-S2",
+   "name": "美容室・サンプル"
+  },
+  {
+   "id": "2F-S3-door",
+   "floor": "2F",
+   "coord": [
+    139.3992744,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "2F-S3-room",
+   "floor": "2F",
+   "coord": [
+    139.3992744,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "2F-S3",
+   "name": "和食・テスト"
+  },
+  {
+   "id": "2F-S4-door",
+   "floor": "2F",
+   "coord": [
+    139.3994956,
+    35.7046797
+   ],
+   "type": "door"
+  },
+  {
+   "id": "2F-S4-room",
+   "floor": "2F",
+   "coord": [
+    139.3994956,
+    35.7045898
+   ],
+   "type": "room",
+   "room": "2F-S4",
+   "name": "多目的室（架空）"
+  },
+  {
+   "id": "2F-esc-up",
+   "floor": "2F",
+   "coord": [
+    139.3989978,
+    35.704774
+   ],
+   "type": "escalator",
+   "name": "上りエスカレーター"
+  },
+  {
+   "id": "2F-ev",
+   "floor": "2F",
+   "coord": [
+    139.3990531,
+    35.7048683
+   ],
+   "type": "elevator",
+   "name": "エレベーター"
+  },
+  {
+   "id": "2F-esc-down",
+   "floor": "2F",
+   "coord": [
+    139.3991084,
+    35.704774
+   ],
+   "type": "escalator",
+   "name": "下りエスカレーター"
+  },
+  {
+   "id": "2F-stairs",
+   "floor": "2F",
+   "coord": [
+    139.3989978,
+    35.7046347
+   ],
+   "type": "stairs",
+   "name": "階段"
+  },
+  {
+   "id": "2F-toilet",
+   "floor": "2F",
+   "coord": [
+    139.3991084,
+    35.7045898
+   ],
+   "type": "toilet",
+   "name": "トイレ"
+  }
+ ],
+ "edges": [
+  {
+   "from": "B1-c1",
+   "to": "B1-c10",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c10",
+   "to": "B1-c30",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c30",
+   "to": "B1-c45",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c45",
+   "to": "B1-c50",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c50",
+   "to": "B1-c55",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c55",
+   "to": "B1-c70",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c70",
+   "to": "B1-c90",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c90",
+   "to": "B1-c99",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c10",
+   "to": "B1-N1-door",
+   "type": "walk"
+  },
+  {
+   "from": "B1-N1-door",
+   "to": "B1-N1-room",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c30",
+   "to": "B1-N2-door",
+   "type": "walk"
+  },
+  {
+   "from": "B1-N2-door",
+   "to": "B1-N2-room",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c70",
+   "to": "B1-N3-door",
+   "type": "walk"
+  },
+  {
+   "from": "B1-N3-door",
+   "to": "B1-N3-room",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c90",
+   "to": "B1-N4-door",
+   "type": "walk"
+  },
+  {
+   "from": "B1-N4-door",
+   "to": "B1-N4-room",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c10",
+   "to": "B1-S1-door",
+   "type": "walk"
+  },
+  {
+   "from": "B1-S1-door",
+   "to": "B1-S1-room",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c30",
+   "to": "B1-S2-door",
+   "type": "walk"
+  },
+  {
+   "from": "B1-S2-door",
+   "to": "B1-S2-room",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c70",
+   "to": "B1-S3-door",
+   "type": "walk"
+  },
+  {
+   "from": "B1-S3-door",
+   "to": "B1-S3-room",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c90",
+   "to": "B1-S4-door",
+   "type": "walk"
+  },
+  {
+   "from": "B1-S4-door",
+   "to": "B1-S4-room",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c45",
+   "to": "B1-esc-up",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c50",
+   "to": "B1-ev",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c55",
+   "to": "B1-esc-down",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c45",
+   "to": "B1-stairs",
+   "type": "walk"
+  },
+  {
+   "from": "B1-c55",
+   "to": "B1-toilet",
+   "type": "walk"
+  },
+  {
+   "from": "B1-gate",
+   "to": "B1-entrance-station",
+   "type": "walk"
+  },
+  {
+   "from": "B1-entrance-station",
+   "to": "B1-c1",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c1",
+   "to": "1F-c10",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c10",
+   "to": "1F-c30",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c30",
+   "to": "1F-c45",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c45",
+   "to": "1F-c50",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c50",
+   "to": "1F-c55",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c55",
+   "to": "1F-c70",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c70",
+   "to": "1F-c90",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c90",
+   "to": "1F-c99",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c10",
+   "to": "1F-N1-door",
+   "type": "walk"
+  },
+  {
+   "from": "1F-N1-door",
+   "to": "1F-N1-room",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c30",
+   "to": "1F-N2-door",
+   "type": "walk"
+  },
+  {
+   "from": "1F-N2-door",
+   "to": "1F-N2-room",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c70",
+   "to": "1F-N3-door",
+   "type": "walk"
+  },
+  {
+   "from": "1F-N3-door",
+   "to": "1F-N3-room",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c90",
+   "to": "1F-N4-door",
+   "type": "walk"
+  },
+  {
+   "from": "1F-N4-door",
+   "to": "1F-N4-room",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c10",
+   "to": "1F-S1-door",
+   "type": "walk"
+  },
+  {
+   "from": "1F-S1-door",
+   "to": "1F-S1-room",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c30",
+   "to": "1F-S2-door",
+   "type": "walk"
+  },
+  {
+   "from": "1F-S2-door",
+   "to": "1F-S2-room",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c70",
+   "to": "1F-S3-door",
+   "type": "walk"
+  },
+  {
+   "from": "1F-S3-door",
+   "to": "1F-S3-room",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c90",
+   "to": "1F-S4-door",
+   "type": "walk"
+  },
+  {
+   "from": "1F-S4-door",
+   "to": "1F-S4-room",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c45",
+   "to": "1F-esc-up",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c50",
+   "to": "1F-ev",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c55",
+   "to": "1F-esc-down",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c45",
+   "to": "1F-stairs",
+   "type": "walk"
+  },
+  {
+   "from": "1F-c55",
+   "to": "1F-toilet",
+   "type": "walk"
+  },
+  {
+   "from": "1F-entrance-west",
+   "to": "1F-c1",
+   "type": "walk"
+  },
+  {
+   "from": "1F-entrance-east",
+   "to": "1F-c99",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c1",
+   "to": "2F-c10",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c10",
+   "to": "2F-c30",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c30",
+   "to": "2F-c45",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c45",
+   "to": "2F-c50",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c50",
+   "to": "2F-c55",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c55",
+   "to": "2F-c70",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c70",
+   "to": "2F-c90",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c90",
+   "to": "2F-c99",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c10",
+   "to": "2F-N1-door",
+   "type": "walk"
+  },
+  {
+   "from": "2F-N1-door",
+   "to": "2F-N1-room",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c30",
+   "to": "2F-N2-door",
+   "type": "walk"
+  },
+  {
+   "from": "2F-N2-door",
+   "to": "2F-N2-room",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c70",
+   "to": "2F-N3-door",
+   "type": "walk"
+  },
+  {
+   "from": "2F-N3-door",
+   "to": "2F-N3-room",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c90",
+   "to": "2F-N4-door",
+   "type": "walk"
+  },
+  {
+   "from": "2F-N4-door",
+   "to": "2F-N4-room",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c10",
+   "to": "2F-S1-door",
+   "type": "walk"
+  },
+  {
+   "from": "2F-S1-door",
+   "to": "2F-S1-room",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c30",
+   "to": "2F-S2-door",
+   "type": "walk"
+  },
+  {
+   "from": "2F-S2-door",
+   "to": "2F-S2-room",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c70",
+   "to": "2F-S3-door",
+   "type": "walk"
+  },
+  {
+   "from": "2F-S3-door",
+   "to": "2F-S3-room",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c90",
+   "to": "2F-S4-door",
+   "type": "walk"
+  },
+  {
+   "from": "2F-S4-door",
+   "to": "2F-S4-room",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c45",
+   "to": "2F-esc-up",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c50",
+   "to": "2F-ev",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c55",
+   "to": "2F-esc-down",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c45",
+   "to": "2F-stairs",
+   "type": "walk"
+  },
+  {
+   "from": "2F-c55",
+   "to": "2F-toilet",
+   "type": "walk"
+  },
+  {
+   "from": "B1-stairs",
+   "to": "1F-stairs",
+   "type": "stairs"
+  },
+  {
+   "from": "B1-ev",
+   "to": "1F-ev",
+   "type": "elevator"
+  },
+  {
+   "from": "B1-esc-up",
+   "to": "1F-esc-up",
+   "type": "escalator",
+   "oneway": true
+  },
+  {
+   "from": "1F-esc-down",
+   "to": "B1-esc-down",
+   "type": "escalator",
+   "oneway": true
+  },
+  {
+   "from": "1F-stairs",
+   "to": "2F-stairs",
+   "type": "stairs"
+  },
+  {
+   "from": "1F-ev",
+   "to": "2F-ev",
+   "type": "elevator"
+  },
+  {
+   "from": "1F-esc-up",
+   "to": "2F-esc-up",
+   "type": "escalator",
+   "oneway": true
+  },
+  {
+   "from": "2F-esc-down",
+   "to": "1F-esc-down",
+   "type": "escalator",
+   "oneway": true
+  }
+ ]
+}

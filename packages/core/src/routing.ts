@@ -15,6 +15,8 @@ export interface RouteOptions {
   allowRestricted?: boolean;
   /** 推奨ルートのコスト係数（既定: 0.6 = 推奨ルートを優先） */
   preferredFactor?: number;
+  /** 段差のある通路（階段・エスカレーターなど hasSteps=true）を使わない */
+  avoidSteps?: boolean;
 }
 
 export type RouteStart = { nodeId: string } | { floorId: string; point: Vec2 };
@@ -80,6 +82,7 @@ function buildGraph(bundle: FacilityBundle, rules: RouteRule[], opts: RouteOptio
   };
   for (const e of bundle.nav.edges) {
     if (blocked.has(e.id)) continue;
+    if (opts.avoidSteps && e.hasSteps) continue;
     const a = nodes.get(e.from);
     const b = nodes.get(e.to);
     if (!a || !b) continue;
@@ -157,7 +160,7 @@ export function findRoute(
     const walls = wallSegments(bundle, start.floorId);
     let best: { edge: NavEdge; point: Vec2; t: number; dist: number } | null = null;
     for (const e of bundle.nav.edges) {
-      if (blocked.has(e.id) || e.isVertical) continue;
+      if (blocked.has(e.id) || e.isVertical || (opts.avoidSteps && e.hasSteps)) continue;
       const a = nodes.get(e.from);
       const b = nodes.get(e.to);
       if (!a || !b || a.floorId !== start.floorId || b.floorId !== start.floorId) continue;

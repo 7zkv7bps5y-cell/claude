@@ -1,0 +1,1448 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "outline",
+    "name": "B1F フロア"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3985,
+       35.7045
+      ],
+      [
+       139.3996062,
+       35.7045
+      ],
+      [
+       139.3996062,
+       35.7049492
+      ],
+      [
+       139.3985,
+       35.7049492
+      ],
+      [
+       139.3985,
+       35.7045
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "corridor",
+    "name": "通路"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3985,
+       35.7046797
+      ],
+      [
+       139.3996062,
+       35.7046797
+      ],
+      [
+       139.3996062,
+       35.7047695
+      ],
+      [
+       139.3985,
+       35.7047695
+      ],
+      [
+       139.3985,
+       35.7046797
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "corridor"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3989425,
+       35.7047695
+      ],
+      [
+       139.3991637,
+       35.7047695
+      ],
+      [
+       139.3991637,
+       35.7048683
+      ],
+      [
+       139.3989425,
+       35.7048683
+      ],
+      [
+       139.3989425,
+       35.7047695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3985,
+      35.7047044
+     ],
+     [
+      139.3985,
+      35.7045
+     ],
+     [
+      139.3996062,
+      35.7045
+     ],
+     [
+      139.3996062,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3985,
+      35.7047448
+     ],
+     [
+      139.3985,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3985,
+      35.7049492
+     ],
+     [
+      139.3996062,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "room",
+    "id": "B1-N1",
+    "name": "スーパー・サンプル",
+    "kana": "すーぱーさんぷる",
+    "category": "food"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3985,
+       35.7047695
+      ],
+      [
+       139.3987212,
+       35.7047695
+      ],
+      [
+       139.3987212,
+       35.7049492
+      ],
+      [
+       139.3985,
+       35.7049492
+      ],
+      [
+       139.3985,
+       35.7047695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3985,
+      35.7047695
+     ],
+     [
+      139.398594,
+      35.7047695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3986272,
+      35.7047695
+     ],
+     [
+      139.3987212,
+      35.7047695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3985,
+      35.7047695
+     ],
+     [
+      139.3985,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3987212,
+      35.7047695
+     ],
+     [
+      139.3987212,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "room",
+    "id": "B1-N2",
+    "name": "ベーカリー・テスト",
+    "kana": "べーかりーてすと",
+    "category": "food"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3987212,
+       35.7047695
+      ],
+      [
+       139.3989425,
+       35.7047695
+      ],
+      [
+       139.3989425,
+       35.7049492
+      ],
+      [
+       139.3987212,
+       35.7049492
+      ],
+      [
+       139.3987212,
+       35.7047695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3987212,
+      35.7047695
+     ],
+     [
+      139.3988153,
+      35.7047695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3988485,
+      35.7047695
+     ],
+     [
+      139.3989425,
+      35.7047695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3987212,
+      35.7047695
+     ],
+     [
+      139.3987212,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3989425,
+      35.7047695
+     ],
+     [
+      139.3989425,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "room",
+    "id": "B1-N3",
+    "name": "ドラッグ・モック",
+    "kana": "どらっぐもっく",
+    "category": "shop"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3991637,
+       35.7047695
+      ],
+      [
+       139.399385,
+       35.7047695
+      ],
+      [
+       139.399385,
+       35.7049492
+      ],
+      [
+       139.3991637,
+       35.7049492
+      ],
+      [
+       139.3991637,
+       35.7047695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3991637,
+      35.7047695
+     ],
+     [
+      139.3992578,
+      35.7047695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.399291,
+      35.7047695
+     ],
+     [
+      139.399385,
+      35.7047695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3991637,
+      35.7047695
+     ],
+     [
+      139.3991637,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.399385,
+      35.7047695
+     ],
+     [
+      139.399385,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "room",
+    "id": "B1-N4",
+    "name": "コンビニ・デモ",
+    "kana": "こんびにでも",
+    "category": "shop"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.399385,
+       35.7047695
+      ],
+      [
+       139.3996062,
+       35.7047695
+      ],
+      [
+       139.3996062,
+       35.7049492
+      ],
+      [
+       139.399385,
+       35.7049492
+      ],
+      [
+       139.399385,
+       35.7047695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.399385,
+      35.7047695
+     ],
+     [
+      139.399479,
+      35.7047695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3995122,
+      35.7047695
+     ],
+     [
+      139.3996062,
+      35.7047695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.399385,
+      35.7047695
+     ],
+     [
+      139.399385,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3996062,
+      35.7047695
+     ],
+     [
+      139.3996062,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "room",
+    "id": "B1-S1",
+    "name": "駅前案内所（架空）",
+    "kana": "えきまえあんないじょ",
+    "category": "service"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3985,
+       35.7045
+      ],
+      [
+       139.3987212,
+       35.7045
+      ],
+      [
+       139.3987212,
+       35.7046797
+      ],
+      [
+       139.3985,
+       35.7046797
+      ],
+      [
+       139.3985,
+       35.7045
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3985,
+      35.7046797
+     ],
+     [
+      139.398594,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3986272,
+      35.7046797
+     ],
+     [
+      139.3987212,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3985,
+      35.7046797
+     ],
+     [
+      139.3985,
+      35.7045
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3987212,
+      35.7046797
+     ],
+     [
+      139.3987212,
+      35.7045
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "room",
+    "id": "B1-S2",
+    "name": "コインロッカー",
+    "kana": "こいんろっかー",
+    "category": "service"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3987212,
+       35.7045
+      ],
+      [
+       139.3989425,
+       35.7045
+      ],
+      [
+       139.3989425,
+       35.7046797
+      ],
+      [
+       139.3987212,
+       35.7046797
+      ],
+      [
+       139.3987212,
+       35.7045
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3987212,
+      35.7046797
+     ],
+     [
+      139.3988153,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3988485,
+      35.7046797
+     ],
+     [
+      139.3989425,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3987212,
+      35.7046797
+     ],
+     [
+      139.3987212,
+      35.7045
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3989425,
+      35.7046797
+     ],
+     [
+      139.3989425,
+      35.7045
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "room",
+    "id": "B1-S3",
+    "name": "花屋・ダミー",
+    "kana": "はなやだみー",
+    "category": "shop"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3991637,
+       35.7045
+      ],
+      [
+       139.399385,
+       35.7045
+      ],
+      [
+       139.399385,
+       35.7046797
+      ],
+      [
+       139.3991637,
+       35.7046797
+      ],
+      [
+       139.3991637,
+       35.7045
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3991637,
+      35.7046797
+     ],
+     [
+      139.3992578,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.399291,
+      35.7046797
+     ],
+     [
+      139.399385,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3991637,
+      35.7046797
+     ],
+     [
+      139.3991637,
+      35.7045
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.399385,
+      35.7046797
+     ],
+     [
+      139.399385,
+      35.7045
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "room",
+    "id": "B1-S4",
+    "name": "カフェ・サンプル",
+    "kana": "かふぇさんぷる",
+    "category": "food"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.399385,
+       35.7045
+      ],
+      [
+       139.3996062,
+       35.7045
+      ],
+      [
+       139.3996062,
+       35.7046797
+      ],
+      [
+       139.399385,
+       35.7046797
+      ],
+      [
+       139.399385,
+       35.7045
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.399385,
+      35.7046797
+     ],
+     [
+      139.399479,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3995122,
+      35.7046797
+     ],
+     [
+      139.3996062,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.399385,
+      35.7046797
+     ],
+     [
+      139.399385,
+      35.7045
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3996062,
+      35.7046797
+     ],
+     [
+      139.3996062,
+      35.7045
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "escalator",
+    "name": "上りエスカレーター"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3989812,
+       35.7047785
+      ],
+      [
+       139.3990144,
+       35.7047785
+      ],
+      [
+       139.3990144,
+       35.7048683
+      ],
+      [
+       139.3989812,
+       35.7048683
+      ],
+      [
+       139.3989812,
+       35.7047785
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "elevator",
+    "name": "エレベーター"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3990199,
+       35.7048773
+      ],
+      [
+       139.3990863,
+       35.7048773
+      ],
+      [
+       139.3990863,
+       35.7049492
+      ],
+      [
+       139.3990199,
+       35.7049492
+      ],
+      [
+       139.3990199,
+       35.7048773
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "escalator",
+    "name": "下りエスカレーター"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3990918,
+       35.7047785
+      ],
+      [
+       139.399125,
+       35.7047785
+      ],
+      [
+       139.399125,
+       35.7048683
+      ],
+      [
+       139.3990918,
+       35.7048683
+      ],
+      [
+       139.3990918,
+       35.7047785
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3989425,
+      35.7048683
+     ],
+     [
+      139.3990199,
+      35.7048683
+     ],
+     [
+      139.3990199,
+      35.7049492
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3990863,
+      35.7049492
+     ],
+     [
+      139.3990863,
+      35.7048683
+     ],
+     [
+      139.3991637,
+      35.7048683
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "stairs",
+    "name": "階段"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3989425,
+       35.7045
+      ],
+      [
+       139.3990531,
+       35.7045
+      ],
+      [
+       139.3990531,
+       35.7046707
+      ],
+      [
+       139.3989425,
+       35.7046707
+      ],
+      [
+       139.3989425,
+       35.7045
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "toilet",
+    "name": "トイレ"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3990531,
+       35.7045
+      ],
+      [
+       139.3991637,
+       35.7045
+      ],
+      [
+       139.3991637,
+       35.7046707
+      ],
+      [
+       139.3990531,
+       35.7046707
+      ],
+      [
+       139.3990531,
+       35.7045
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3989425,
+      35.7046797
+     ],
+     [
+      139.3989812,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3990144,
+      35.7046797
+     ],
+     [
+      139.3990918,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.399125,
+      35.7046797
+     ],
+     [
+      139.3991637,
+      35.7046797
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "area",
+    "name": "駅連絡通路"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.3980575,
+       35.7046886
+      ],
+      [
+       139.3985,
+       35.7046886
+      ],
+      [
+       139.3985,
+       35.7047605
+      ],
+      [
+       139.3980575,
+       35.7047605
+      ],
+      [
+       139.3980575,
+       35.7046886
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3980575,
+      35.7046886
+     ],
+     [
+      139.3985,
+      35.7046886
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "wall"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.3980575,
+      35.7047605
+     ],
+     [
+      139.3985,
+      35.7047605
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "entrance",
+    "name": "駅直結口"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.3985,
+     35.7047246
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "entrance",
+    "name": "地下鉄 さんぷる駅 改札（架空）"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.3980575,
+     35.7047246
+    ]
+   }
+  }
+ ]
+}

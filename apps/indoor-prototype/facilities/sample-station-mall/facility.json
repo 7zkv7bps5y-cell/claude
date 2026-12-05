@@ -1,0 +1,29 @@
+{
+  "id": "sample-station-mall",
+  "name": "【サンプル】さんぷる駅ビル（架空）",
+  "sample": true,
+  "center": [
+    139.3990531,
+    35.7047246
+  ],
+  "zoom": 18.3,
+  "floors": [
+    {
+      "id": "B1",
+      "name": "B1F",
+      "level": -1
+    },
+    {
+      "id": "1F",
+      "name": "1F",
+      "level": 1
+    },
+    {
+      "id": "2F",
+      "name": "2F",
+      "level": 2
+    }
+  ],
+  "defaultFloor": "B1",
+  "note": "架空の施設です。地下1階で駅（架空）と直結しています。"
+}

@@ -109,6 +109,13 @@ describe('findRoute（A*経路探索）', () => {
     expect(r).toMatchObject({ ok: false, reason: 'start_not_connected' });
   });
 
+  it('avoidSteps：段差のある通路を使わない', () => {
+    const b = makeBundle();
+    b.nav.edges.find((e) => e.id === 'BC')!.hasSteps = true;
+    expect(ok(findRoute(b, { nodeId: 'A' }, 'C')).edgeIds).toContain('BC');
+    expect(ok(findRoute(b, { nodeId: 'A' }, 'C', [], { avoidSteps: true })).edgeIds).not.toContain('BC');
+  });
+
   it('複数フロア：エレベーター（isVertical）経由で別フロアへ行ける', () => {
     const r = ok(findRoute(makeBundle(), { nodeId: 'A' }, 'F'));
     expect(r.path.map((p) => p.nodeId)).toEqual(['A', 'B', 'F']);
