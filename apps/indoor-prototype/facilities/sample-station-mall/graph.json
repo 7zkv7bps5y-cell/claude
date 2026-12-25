@@ -916,499 +916,598 @@
  ],
  "edges": [
   {
+   "id": "B1-c1~B1-c10",
    "from": "B1-c1",
    "to": "B1-c10",
    "type": "walk"
   },
   {
+   "id": "B1-c10~B1-c30",
    "from": "B1-c10",
    "to": "B1-c30",
    "type": "walk"
   },
   {
+   "id": "B1-c30~B1-c45",
    "from": "B1-c30",
    "to": "B1-c45",
    "type": "walk"
   },
   {
+   "id": "B1-c45~B1-c50",
    "from": "B1-c45",
    "to": "B1-c50",
    "type": "walk"
   },
   {
+   "id": "B1-c50~B1-c55",
    "from": "B1-c50",
    "to": "B1-c55",
    "type": "walk"
   },
   {
+   "id": "B1-c55~B1-c70",
    "from": "B1-c55",
    "to": "B1-c70",
    "type": "walk"
   },
   {
+   "id": "B1-c70~B1-c90",
    "from": "B1-c70",
    "to": "B1-c90",
    "type": "walk"
   },
   {
+   "id": "B1-c90~B1-c99",
    "from": "B1-c90",
    "to": "B1-c99",
    "type": "walk"
   },
   {
+   "id": "B1-c10~B1-N1-door",
    "from": "B1-c10",
    "to": "B1-N1-door",
    "type": "walk"
   },
   {
+   "id": "B1-N1-door~B1-N1-room",
    "from": "B1-N1-door",
    "to": "B1-N1-room",
    "type": "walk"
   },
   {
+   "id": "B1-c30~B1-N2-door",
    "from": "B1-c30",
    "to": "B1-N2-door",
    "type": "walk"
   },
   {
+   "id": "B1-N2-door~B1-N2-room",
    "from": "B1-N2-door",
    "to": "B1-N2-room",
    "type": "walk"
   },
   {
+   "id": "B1-c70~B1-N3-door",
    "from": "B1-c70",
    "to": "B1-N3-door",
    "type": "walk"
   },
   {
+   "id": "B1-N3-door~B1-N3-room",
    "from": "B1-N3-door",
    "to": "B1-N3-room",
    "type": "walk"
   },
   {
+   "id": "B1-c90~B1-N4-door",
    "from": "B1-c90",
    "to": "B1-N4-door",
    "type": "walk"
   },
   {
+   "id": "B1-N4-door~B1-N4-room",
    "from": "B1-N4-door",
    "to": "B1-N4-room",
    "type": "walk"
   },
   {
+   "id": "B1-c10~B1-S1-door",
    "from": "B1-c10",
    "to": "B1-S1-door",
    "type": "walk"
   },
   {
+   "id": "B1-S1-door~B1-S1-room",
    "from": "B1-S1-door",
    "to": "B1-S1-room",
    "type": "walk"
   },
   {
+   "id": "B1-c30~B1-S2-door",
    "from": "B1-c30",
    "to": "B1-S2-door",
    "type": "walk"
   },
   {
+   "id": "B1-S2-door~B1-S2-room",
    "from": "B1-S2-door",
    "to": "B1-S2-room",
    "type": "walk"
   },
   {
+   "id": "B1-c70~B1-S3-door",
    "from": "B1-c70",
    "to": "B1-S3-door",
    "type": "walk"
   },
   {
+   "id": "B1-S3-door~B1-S3-room",
    "from": "B1-S3-door",
    "to": "B1-S3-room",
    "type": "walk"
   },
   {
+   "id": "B1-c90~B1-S4-door",
    "from": "B1-c90",
    "to": "B1-S4-door",
    "type": "walk"
   },
   {
+   "id": "B1-S4-door~B1-S4-room",
    "from": "B1-S4-door",
    "to": "B1-S4-room",
    "type": "walk"
   },
   {
+   "id": "B1-c45~B1-esc-up",
    "from": "B1-c45",
    "to": "B1-esc-up",
    "type": "walk"
   },
   {
+   "id": "B1-c50~B1-ev",
    "from": "B1-c50",
    "to": "B1-ev",
    "type": "walk"
   },
   {
+   "id": "B1-c55~B1-esc-down",
    "from": "B1-c55",
    "to": "B1-esc-down",
    "type": "walk"
   },
   {
+   "id": "B1-c45~B1-stairs",
    "from": "B1-c45",
    "to": "B1-stairs",
    "type": "walk"
   },
   {
+   "id": "B1-c55~B1-toilet",
    "from": "B1-c55",
    "to": "B1-toilet",
    "type": "walk"
   },
   {
+   "id": "B1-gate~B1-entrance-station",
    "from": "B1-gate",
    "to": "B1-entrance-station",
    "type": "walk"
   },
   {
+   "id": "B1-entrance-station~B1-c1",
    "from": "B1-entrance-station",
    "to": "B1-c1",
    "type": "walk"
   },
   {
+   "id": "1F-c1~1F-c10",
    "from": "1F-c1",
    "to": "1F-c10",
    "type": "walk"
   },
   {
+   "id": "1F-c10~1F-c30",
    "from": "1F-c10",
    "to": "1F-c30",
    "type": "walk"
   },
   {
+   "id": "1F-c30~1F-c45",
    "from": "1F-c30",
    "to": "1F-c45",
    "type": "walk"
   },
   {
+   "id": "1F-c45~1F-c50",
    "from": "1F-c45",
    "to": "1F-c50",
    "type": "walk"
   },
   {
+   "id": "1F-c50~1F-c55",
    "from": "1F-c50",
    "to": "1F-c55",
    "type": "walk"
   },
   {
+   "id": "1F-c55~1F-c70",
    "from": "1F-c55",
    "to": "1F-c70",
    "type": "walk"
   },
   {
+   "id": "1F-c70~1F-c90",
    "from": "1F-c70",
    "to": "1F-c90",
    "type": "walk"
   },
   {
+   "id": "1F-c90~1F-c99",
    "from": "1F-c90",
    "to": "1F-c99",
    "type": "walk"
   },
   {
+   "id": "1F-c10~1F-N1-door",
    "from": "1F-c10",
    "to": "1F-N1-door",
    "type": "walk"
   },
   {
+   "id": "1F-N1-door~1F-N1-room",
    "from": "1F-N1-door",
    "to": "1F-N1-room",
    "type": "walk"
   },
   {
+   "id": "1F-c30~1F-N2-door",
    "from": "1F-c30",
    "to": "1F-N2-door",
    "type": "walk"
   },
   {
+   "id": "1F-N2-door~1F-N2-room",
    "from": "1F-N2-door",
    "to": "1F-N2-room",
    "type": "walk"
   },
   {
+   "id": "1F-c70~1F-N3-door",
    "from": "1F-c70",
    "to": "1F-N3-door",
    "type": "walk"
   },
   {
+   "id": "1F-N3-door~1F-N3-room",
    "from": "1F-N3-door",
    "to": "1F-N3-room",
    "type": "walk"
   },
   {
+   "id": "1F-c90~1F-N4-door",
    "from": "1F-c90",
    "to": "1F-N4-door",
    "type": "walk"
   },
   {
+   "id": "1F-N4-door~1F-N4-room",
    "from": "1F-N4-door",
    "to": "1F-N4-room",
    "type": "walk"
   },
   {
+   "id": "1F-c10~1F-S1-door",
    "from": "1F-c10",
    "to": "1F-S1-door",
    "type": "walk"
   },
   {
+   "id": "1F-S1-door~1F-S1-room",
    "from": "1F-S1-door",
    "to": "1F-S1-room",
    "type": "walk"
   },
   {
+   "id": "1F-c30~1F-S2-door",
    "from": "1F-c30",
    "to": "1F-S2-door",
    "type": "walk"
   },
   {
+   "id": "1F-S2-door~1F-S2-room",
    "from": "1F-S2-door",
    "to": "1F-S2-room",
    "type": "walk"
   },
   {
+   "id": "1F-c70~1F-S3-door",
    "from": "1F-c70",
    "to": "1F-S3-door",
    "type": "walk"
   },
   {
+   "id": "1F-S3-door~1F-S3-room",
    "from": "1F-S3-door",
    "to": "1F-S3-room",
    "type": "walk"
   },
   {
+   "id": "1F-c90~1F-S4-door",
    "from": "1F-c90",
    "to": "1F-S4-door",
    "type": "walk"
   },
   {
+   "id": "1F-S4-door~1F-S4-room",
    "from": "1F-S4-door",
    "to": "1F-S4-room",
    "type": "walk"
   },
   {
+   "id": "1F-c45~1F-esc-up",
    "from": "1F-c45",
    "to": "1F-esc-up",
    "type": "walk"
   },
   {
+   "id": "1F-c50~1F-ev",
    "from": "1F-c50",
    "to": "1F-ev",
    "type": "walk"
   },
   {
+   "id": "1F-c55~1F-esc-down",
    "from": "1F-c55",
    "to": "1F-esc-down",
    "type": "walk"
   },
   {
+   "id": "1F-c45~1F-stairs",
    "from": "1F-c45",
    "to": "1F-stairs",
    "type": "walk"
   },
   {
+   "id": "1F-c55~1F-toilet",
    "from": "1F-c55",
    "to": "1F-toilet",
    "type": "walk"
   },
   {
+   "id": "1F-entrance-west~1F-c1",
    "from": "1F-entrance-west",
    "to": "1F-c1",
    "type": "walk"
   },
   {
+   "id": "1F-entrance-east~1F-c99",
    "from": "1F-entrance-east",
    "to": "1F-c99",
    "type": "walk"
   },
   {
+   "id": "2F-c1~2F-c10",
    "from": "2F-c1",
    "to": "2F-c10",
    "type": "walk"
   },
   {
+   "id": "2F-c10~2F-c30",
    "from": "2F-c10",
    "to": "2F-c30",
    "type": "walk"
   },
   {
+   "id": "2F-c30~2F-c45",
    "from": "2F-c30",
    "to": "2F-c45",
    "type": "walk"
   },
   {
+   "id": "2F-c45~2F-c50",
    "from": "2F-c45",
    "to": "2F-c50",
    "type": "walk"
   },
   {
+   "id": "2F-c50~2F-c55",
    "from": "2F-c50",
    "to": "2F-c55",
    "type": "walk"
   },
   {
+   "id": "2F-c55~2F-c70",
    "from": "2F-c55",
    "to": "2F-c70",
    "type": "walk"
   },
   {
+   "id": "2F-c70~2F-c90",
    "from": "2F-c70",
    "to": "2F-c90",
    "type": "walk"
   },
   {
+   "id": "2F-c90~2F-c99",
    "from": "2F-c90",
    "to": "2F-c99",
    "type": "walk"
   },
   {
+   "id": "2F-c10~2F-N1-door",
    "from": "2F-c10",
    "to": "2F-N1-door",
    "type": "walk"
   },
   {
+   "id": "2F-N1-door~2F-N1-room",
    "from": "2F-N1-door",
    "to": "2F-N1-room",
    "type": "walk"
   },
   {
+   "id": "2F-c30~2F-N2-door",
    "from": "2F-c30",
    "to": "2F-N2-door",
    "type": "walk"
   },
   {
+   "id": "2F-N2-door~2F-N2-room",
    "from": "2F-N2-door",
    "to": "2F-N2-room",
    "type": "walk"
   },
   {
+   "id": "2F-c70~2F-N3-door",
    "from": "2F-c70",
    "to": "2F-N3-door",
    "type": "walk"
   },
   {
+   "id": "2F-N3-door~2F-N3-room",
    "from": "2F-N3-door",
    "to": "2F-N3-room",
    "type": "walk"
   },
   {
+   "id": "2F-c90~2F-N4-door",
    "from": "2F-c90",
    "to": "2F-N4-door",
    "type": "walk"
   },
   {
+   "id": "2F-N4-door~2F-N4-room",
    "from": "2F-N4-door",
    "to": "2F-N4-room",
    "type": "walk"
   },
   {
+   "id": "2F-c10~2F-S1-door",
    "from": "2F-c10",
    "to": "2F-S1-door",
    "type": "walk"
   },
   {
+   "id": "2F-S1-door~2F-S1-room",
    "from": "2F-S1-door",
    "to": "2F-S1-room",
    "type": "walk"
   },
   {
+   "id": "2F-c30~2F-S2-door",
    "from": "2F-c30",
    "to": "2F-S2-door",
    "type": "walk"
   },
   {
+   "id": "2F-S2-door~2F-S2-room",
    "from": "2F-S2-door",
    "to": "2F-S2-room",
    "type": "walk"
   },
   {
+   "id": "2F-c70~2F-S3-door",
    "from": "2F-c70",
    "to": "2F-S3-door",
    "type": "walk"
   },
   {
+   "id": "2F-S3-door~2F-S3-room",
    "from": "2F-S3-door",
    "to": "2F-S3-room",
    "type": "walk"
   },
   {
+   "id": "2F-c90~2F-S4-door",
    "from": "2F-c90",
    "to": "2F-S4-door",
    "type": "walk"
   },
   {
+   "id": "2F-S4-door~2F-S4-room",
    "from": "2F-S4-door",
    "to": "2F-S4-room",
    "type": "walk"
   },
   {
+   "id": "2F-c45~2F-esc-up",
    "from": "2F-c45",
    "to": "2F-esc-up",
    "type": "walk"
   },
   {
+   "id": "2F-c50~2F-ev",
    "from": "2F-c50",
    "to": "2F-ev",
    "type": "walk"
   },
   {
+   "id": "2F-c55~2F-esc-down",
    "from": "2F-c55",
    "to": "2F-esc-down",
    "type": "walk"
   },
   {
+   "id": "2F-c45~2F-stairs",
    "from": "2F-c45",
    "to": "2F-stairs",
    "type": "walk"
   },
   {
+   "id": "2F-c55~2F-toilet",
    "from": "2F-c55",
    "to": "2F-toilet",
    "type": "walk"
   },
   {
+   "id": "B1-stairs~1F-stairs",
    "from": "B1-stairs",
    "to": "1F-stairs",
    "type": "stairs"
   },
   {
+   "id": "B1-ev~1F-ev",
    "from": "B1-ev",
    "to": "1F-ev",
    "type": "elevator"
   },
   {
+   "id": "B1-esc-up~1F-esc-up",
    "from": "B1-esc-up",
    "to": "1F-esc-up",
    "type": "escalator",
    "oneway": true
   },
   {
+   "id": "1F-esc-down~B1-esc-down",
    "from": "1F-esc-down",
    "to": "B1-esc-down",
    "type": "escalator",
    "oneway": true
   },
   {
+   "id": "1F-stairs~2F-stairs",
    "from": "1F-stairs",
    "to": "2F-stairs",
    "type": "stairs"
   },
   {
+   "id": "1F-ev~2F-ev",
    "from": "1F-ev",
    "to": "2F-ev",
    "type": "elevator"
   },
   {
+   "id": "1F-esc-up~2F-esc-up",
    "from": "1F-esc-up",
    "to": "2F-esc-up",
    "type": "escalator",
    "oneway": true
   },
   {
+   "id": "2F-esc-down~1F-esc-down",
    "from": "2F-esc-down",
    "to": "1F-esc-down",
    "type": "escalator",

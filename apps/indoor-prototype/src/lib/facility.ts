@@ -10,6 +10,7 @@ import {
   type NavEdge,
   type NavNode,
   type NavNodeKind,
+  type RouteRule,
   type RouteStep,
   type Vec2,
 } from '@facility-nav/core';
@@ -78,7 +79,7 @@ export function loadFacility(pack: FacilityPack): Facility {
     const levels = Math.max(1, Math.abs((level.get(fa) ?? 0) - (level.get(fb) ?? 0)) - (crossesZero(level.get(fa), level.get(fb)) ? 1 : 0));
     const stepFree = e.stepFree ?? (e.type === 'walk' || e.type === 'elevator');
     return {
-      id: `e${i}`,
+      id: e.id ?? `e${i}`,
       from: e.from,
       to: e.to,
       direction: e.oneway ? 'forward' : 'both',
@@ -183,6 +184,19 @@ function featureKind(t: string): FeatureKind | null {
   }
 }
 
+/** 指定した線（規制で通れないもの）の、階ごとの線分（経度・緯度） */
+export function edgeLines(fac: Facility, edgeIds: Set<string>, floorId: string): LngLat[][] {
+  const node = new Map(fac.pack.graph.nodes.map((n) => [n.id, n]));
+  const out: LngLat[][] = [];
+  fac.bundle.nav.edges.forEach((e) => {
+    if (!edgeIds.has(e.id)) return;
+    const a = node.get(e.from);
+    const b = node.get(e.to);
+    if (a && b && a.floor === floorId && b.floor === floorId) out.push([a.coord, b.coord]);
+  });
+  return out;
+}
+
 export function searchDestinations(fac: Facility, query: string): Destination[] {
   const q = normalizeForSearch(query);
   if (!q) return fac.destinations;
@@ -206,13 +220,16 @@ export function planRoute(
   fac: Facility,
   fromNodeId: string,
   toNodeId: string,
-  opts: { avoidStairs?: boolean; startLabel?: string; destLabel?: string } = {},
+  opts: { avoidStairs?: boolean; startLabel?: string; destLabel?: string; rules?: RouteRule[] } = {},
 ): PlannedRoute | { ok: false; message: string } {
-  const r = findRoute(fac.bundle, { nodeId: fromNodeId }, toNodeId, [], { avoidSteps: !!opts.avoidStairs });
+  const r = findRoute(fac.bundle, { nodeId: fromNodeId }, toNodeId, opts.rules ?? [], { avoidSteps: !!opts.avoidStairs });
   if (!r.ok) {
     return {
       ok: false,
-      message: opts.avoidStairs ? '段差なしで通れる経路が見つかりません。' : r.message,
+      message:
+        opts.avoidStairs && r.reason === 'no_route'
+          ? '段差なしで通れる経路が見つかりません。通行止めや立入制限の可能性もあります。'
+          : r.message,
     };
   }
   const lines: Record<string, LngLat[][]> = {};
@@ -232,6 +249,7 @@ export function planRoute(
   for (const p of r.path) if (floors[floors.length - 1] !== p.floorId) floors.push(p.floorId);
 
   const edgeById = new Map(fac.bundle.nav.edges.map((e, i) => [e.id, fac.pack.graph.edges[i]!]));
+  // （fac.bundle.nav.edges と pack.graph.edges は同じ順番）
   const verticalTypes = r.edgeIds
     .map((id) => ({ ce: fac.bundle.nav.edges.find((e) => e.id === id)!, fe: edgeById.get(id)! }))
     .filter((x) => x.ce.isVertical)

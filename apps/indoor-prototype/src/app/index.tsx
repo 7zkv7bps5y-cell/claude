@@ -1,15 +1,31 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { BasemapSwitch, C, Chip, FloorSwitcher, Row } from '../components/Controls';
 import IndoorMapView, { type Basemap, type MapMarker } from '../components/IndoorMapView';
-import { boundsOf, FACILITIES } from '../lib/data';
-import { planRoute, searchDestinations, type Destination } from '../lib/facility';
+import { StatusBanner } from '../components/StatusBanner';
+import { useAppData } from '../data/AppDataContext';
+import { boundsOf } from '../lib/data';
+import { confirmAsync, notify } from '../lib/dialog';
+import { edgeLines, planRoute, searchDestinations, type Destination } from '../lib/facility';
 
 /** 地図・目的地検索・経路案内の画面 */
 export default function MapScreen() {
-  const [facIdx, setFacIdx] = useState(0);
-  const fac = FACILITIES[facIdx]!;
+  const d = useAppData();
+  if (!d.ready) {
+    return (
+      <View style={[st.root, { alignItems: 'center', justifyContent: 'center', gap: 8 }]}>
+        <ActivityIndicator />
+        <Text style={st.sub}>施設データを読み込んでいます…</Text>
+      </View>
+    );
+  }
+  return <MapScreenInner key={d.facilityId} />;
+}
+
+function MapScreenInner() {
+  const d = useAppData();
+  const fac = d.facility;
   const meta = fac.pack.facility;
   const [floorId, setFloorId] = useState(meta.defaultFloor);
   const [basemap, setBasemap] = useState<Basemap>('gsi');
@@ -17,11 +33,28 @@ export default function MapScreen() {
   const [startId, setStartId] = useState(fac.entrances[0]?.nodeId ?? '');
   const [dest, setDest] = useState<Destination | null>(null);
   const [avoidStairs, setAvoidStairs] = useState(false);
+  /** 規制情報が古いときに、利用者が「参考案内」として表示することを確認したか */
+  const [referenceOk, setReferenceOk] = useState(false);
+  const tracked = useRef(false);
 
+  useEffect(() => {
+    if (tracked.current) return;
+    tracked.current = true;
+    d.track('app_open');
+    d.track('map_view', { floorId });
+  }, [d, floorId]);
+
+  // 規制情報の古さに応じて経路案内を許可・確認・停止する（設計書 4-5）
+  const routing = d.freshness.routing;
+  const allowed = routing === 'allow' || (routing === 'confirm' && referenceOk);
   const route = useMemo(() => {
-    if (!dest || !startId) return null;
-    return planRoute(fac, startId, dest.nodeId, { avoidStairs, destLabel: dest.name });
-  }, [fac, startId, dest, avoidStairs]);
+    if (!dest || !startId || !allowed) return null;
+    return planRoute(fac, startId, dest.nodeId, { avoidStairs, destLabel: dest.name, rules: d.activeRules });
+  }, [fac, startId, dest, avoidStairs, d.activeRules, allowed]);
+  const blocked = useMemo(
+    () => new Set(d.activeRules.filter((r) => r.kind === 'closed' || r.kind === 'temporary_closure' || r.kind === 'restricted').flatMap((r) => r.edgeIds)),
+    [d.activeRules],
+  );
   const routeOk = route?.ok ? route : null;
   const lines = routeOk?.lines[floorId] ?? [];
 
@@ -34,27 +67,33 @@ export default function MapScreen() {
   }
 
   const hits = query.trim() ? searchDestinations(fac, query) : [];
-  const chooseDest = (d: Destination) => {
-    setDest(d);
+  const chooseDest = async (x: Destination, via: 'search' | 'map') => {
     setQuery('');
+    d.track(via === 'search' ? 'store_search' : 'store_click', { floorId: x.floorId, payload: { destination: x.id, keyword: via === 'search' ? query.trim() : undefined } });
+    const f = d.freshness;
+    if (f.routing === 'block') {
+      setDest(x);
+      notify('経路案内を停止しています', f.message);
+      return;
+    }
+    if (f.routing === 'confirm' && !referenceOk) {
+      const ok = await confirmAsync('参考案内になります', f.message, '参考案内を表示');
+      if (!ok) return;
+      setReferenceOk(true);
+    }
+    setDest(x);
     const start = fac.entrances.find((e) => e.nodeId === startId);
-    setFloorId(start?.floorId ?? d.floorId);
-  };
-  const changeFacility = (i: number) => {
-    const f = FACILITIES[i]!;
-    setFacIdx(i);
-    setFloorId(f.pack.facility.defaultFloor);
-    setStartId(f.entrances[0]?.nodeId ?? '');
-    setDest(null);
+    setFloorId(start?.floorId ?? x.floorId);
+    d.track('route_search', { floorId: start?.floorId, payload: { destination: x.id, avoidStairs } });
   };
 
   return (
     <View style={st.root}>
       <View style={st.panel}>
-        {FACILITIES.length > 1 && (
+        {d.facilities.length > 1 && (
           <Row>
-            {FACILITIES.map((f, i) => (
-              <Chip key={f.pack.folder} label={f.pack.facility.name} selected={i === facIdx} onPress={() => changeFacility(i)} />
+            {d.facilities.map((f) => (
+              <Chip key={f.pack.folder} label={f.pack.facility.name} selected={f.pack.facility.id === d.facilityId} onPress={() => d.setFacilityId(f.pack.facility.id)} />
             ))}
           </Row>
         )}
@@ -62,9 +101,14 @@ export default function MapScreen() {
           <Text style={st.title} numberOfLines={1}>
             {meta.name}
           </Text>
-          <Pressable onPress={() => router.push('/compare')} style={st.link} accessibilityRole="button" accessibilityLabel="現在地の補正を比較する">
-            <Text style={st.linkText}>現在地の補正を比較 ›</Text>
-          </Pressable>
+          <View style={{ flexDirection: 'row', gap: 6 }}>
+            <Pressable onPress={() => router.push('/compare')} style={st.link} accessibilityRole="button" accessibilityLabel="現在地の補正を比較する">
+              <Text style={st.linkText}>補正の比較 ›</Text>
+            </Pressable>
+            <Pressable onPress={() => router.push('/debug')} style={st.link} accessibilityRole="button" accessibilityLabel="検証画面を開く">
+              <Text style={st.linkText}>検証</Text>
+            </Pressable>
+          </View>
         </View>
         <TextInput style={st.search} placeholder="目的地を検索（例：らーめん、トイレ）" value={query} onChangeText={setQuery} testID="search-input" />
         <Text style={st.label}>出発する入口</Text>
@@ -87,6 +131,7 @@ export default function MapScreen() {
         </View>
       </View>
 
+      <StatusBanner />
       <View style={st.mapWrap}>
         <IndoorMapView
           basemap={basemap}
@@ -94,12 +139,13 @@ export default function MapScreen() {
           zoom={meta.zoom ?? 18}
           floor={fac.pack.floors[floorId]!}
           routeLines={lines}
+          blockedLines={edgeLines(fac, blocked, floorId)}
           markers={markers}
           fitKey={routeOk ? `${dest?.id}-${avoidStairs}-${startId}-${floorId}` : undefined}
           fitBounds={boundsOf(lines)}
           onRoomPress={(roomId: string) => {
-            const d = fac.destinations.find((x) => x.id === roomId);
-            if (d) chooseDest(d);
+            const x = fac.destinations.find((y) => y.id === roomId);
+            if (x) void chooseDest(x, 'map');
           }}
           dom={{ style: { flex: 1 }, scrollEnabled: false }}
         />
@@ -112,10 +158,10 @@ export default function MapScreen() {
         {hits.length > 0 && (
           <View style={st.results} testID="search-results">
             <ScrollView keyboardShouldPersistTaps="handled">
-              {hits.map((d) => (
-                <Pressable key={d.id} style={st.resultItem} onPress={() => chooseDest(d)}>
-                  <Text style={st.resultName}>{d.name}</Text>
-                  <Text style={st.sub}>{fac.floorName(d.floorId)}</Text>
+              {hits.map((x) => (
+                <Pressable key={x.id} style={st.resultItem} onPress={() => void chooseDest(x, 'search')}>
+                  <Text style={st.resultName}>{x.name}</Text>
+                  <Text style={st.sub}>{fac.floorName(x.floorId)}</Text>
                 </Pressable>
               ))}
             </ScrollView>
@@ -138,7 +184,11 @@ export default function MapScreen() {
               <Text style={st.close}>×</Text>
             </Pressable>
           </View>
+          {!allowed && <Text style={st.error}>{d.freshness.message}</Text>}
           {route && !route.ok && <Text style={st.error}>{route.message}</Text>}
+          {routeOk && d.freshness.isReferenceOnly && (
+            <Text style={st.ref}>保存済み情報に基づく参考案内です。現地の案内表示もご確認ください。</Text>
+          )}
           {routeOk && (
             <>
               <Text style={st.summary}>
@@ -193,4 +243,5 @@ const st = StyleSheet.create({
   summary: { fontSize: 16, fontWeight: '700', color: '#188038' },
   step: { fontSize: 13, color: C.text, paddingVertical: 1 },
   error: { fontSize: 14, color: '#C5221F' },
+  ref: { fontSize: 12, color: '#8A5300', backgroundColor: '#FEF7E0', padding: 6, borderRadius: 6 },
 });

@@ -12,15 +12,18 @@
     "web": "expo start --web",
     "build:sample": "node scripts/build-sample.mjs && node scripts/pack-facilities.mjs",
     "test": "node scripts/pack-facilities.mjs && vitest run",
-    "typecheck": "node scripts/pack-facilities.mjs && tsc --noEmit"
+    "typecheck": "node scripts/pack-facilities.mjs && tsc --noEmit",
+    "gen:seed": "node scripts/pack-facilities.mjs && node scripts/gen-seed.mjs"
   },
   "dependencies": {
     "@expo/dom-webview": "~58.0.2",
     "@facility-nav/core": "0.1.0",
     "expo": "~58.0.25",
     "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.8",
     "expo-linking": "~58.0.17",
     "expo-router": "~58.0.31",
+    "expo-sqlite": "~58.0.17",
     "expo-status-bar": "~58.0.5",
     "maplibre-gl": "^5.24.1",
     "react": "19.3.0",

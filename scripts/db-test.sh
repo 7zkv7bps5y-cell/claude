@@ -46,7 +46,7 @@ for f in "$ROOT"/supabase/migrations/*.sql; do
 done
 
 echo "== サンプルデータを投入"
-"${PSQL[@]}" -f "$ROOT/supabase/seed.sql"
+for s in "$ROOT"/supabase/seed*.sql; do "${PSQL[@]}" -f "$s"; done
 
 echo "== テストを実行"
 cd "$ROOT"

@@ -85,7 +85,36 @@ describe('経路探索（複数階）', () => {
     broken.graph.edges = broken.graph.edges.filter((e) => e.type !== 'elevator');
     const f2 = loadFacility(broken);
     const r = planRoute(f2, STATION, f2.destinations.find((d) => d.name === 'ラーメン・テスト')!.nodeId, { avoidStairs: true });
-    expect(r).toMatchObject({ ok: false, message: '段差なしで通れる経路が見つかりません。' });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.message).toMatch(/^段差なしで通れる経路が見つかりません。/);
+  });
+});
+
+describe('通行規制（管理者指定）', () => {
+  it('上りエスカレーターが一時封鎖されていると、階段またはエレベーターで迂回する', () => {
+    const esc = fac.pack.graph.edges.filter((e) => e.type === 'escalator').map((e) => e.id!);
+    expect(esc.length).toBeGreaterThan(0);
+    const r = ok(
+      planRoute(fac, STATION, dest('ラーメン・テスト'), {
+        rules: [{ id: 'r1', kind: 'temporary_closure', severity: 'normal', edgeIds: esc, startsAt: null, endsAt: null }],
+      }),
+    );
+    expect(r.verticalTypes).not.toContain('escalator');
+    expect(r.floors).toEqual(['B1', '1F', '2F']);
+  });
+
+  it('駅直結口からの通路が通行止めだと「経路なし」と案内する', () => {
+    const first = fac.pack.graph.edges.find((e) => e.from === 'B1-entrance-station')!.id!;
+    const r = planRoute(fac, STATION, dest('ラーメン・テスト'), {
+      rules: [{ id: 'r2', kind: 'closed', severity: 'high', edgeIds: [first], startsAt: null, endsAt: null }],
+    });
+    expect(r.ok).toBe(false);
+  });
+
+  it('線のIDは施設内で重複しない', () => {
+    const ids = fac.pack.graph.edges.map((e) => e.id);
+    expect(ids.every((x) => typeof x === 'string')).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
 

@@ -40,7 +40,7 @@ select gen_random_uuid(), '00000000-0000-4000-8000-00000000000c', 's', 'map_view
 select pg_temp.as_anon();
 select results_eq(
   $$ select slug from public.facilities order by slug $$,
-  $$ values ('sample-test-mall'::text), ('test-other'::text) $$,
+  $$ values ('sample-station-mall'::text), ('sample-test-mall'::text), ('test-other'::text) $$,
   '匿名：公開中の施設だけが見える（非公開施設は見えない）');
 select is((select count(*)::int from public.analytics_events), 0, '匿名：行動データは閲覧できない');
 select throws_ok(

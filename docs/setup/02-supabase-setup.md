@@ -32,7 +32,8 @@ GitHub に保存してある SQL ファイルを、上から順番に貼り付�
 3. VS Code で次のファイルを開き、**中身を全部コピー**（Ctrl + A → Ctrl + C）して SQL Editor に貼り付け（Ctrl + V）、右下の「**Run**」
    1. `supabase/migrations/20261116000001_foundation.sql`
    2. `supabase/migrations/20261116000002_publishing_and_events.sql`
-   3. `supabase/seed.sql`（【サンプル】データ）
+   3. `supabase/seed.sql`（【サンプル】データ。旧版のアプリ用）
+   4. `supabase/seed-indoor-prototype.sql`（屋内マップ試作の施設データ）
 4. それぞれ「Success. No rows returned」と出れば成功です
    - 赤いエラーが出たら、**その時点で止めて**エラーの文言を Claude に送ってください
    - 「destructive operation」の確認が出た場合も、実行せずに Claude に送ってください
@@ -50,6 +51,8 @@ GitHub に保存してある SQL ファイルを、上から順番に貼り付�
 3. **「Secret key」や「service_role」と書かれたキーは絶対にアプリに入れないでください**（データベースを自由に操作できる鍵です）
 
 ## 4. アプリに接続情報を設定する
+
+> 本命のアプリは `apps/indoor-prototype` です。以下の `apps/mobile` を `apps/indoor-prototype` に、`npm run mobile -- -c` を `cd apps/indoor-prototype` → `npm run web -- -c`（iPhone なら `npm start -- -c`）に読み替えてください。
 
 1. VS Code で `apps/mobile/.env.example` を右クリック→「コピー」、同じ場所に「貼り付け」→ 名前を `.env` に変更
 2. `.env` を開いて、次のように書き換えて保存

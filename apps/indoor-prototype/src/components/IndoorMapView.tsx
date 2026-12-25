@@ -29,6 +29,8 @@ export interface IndoorMapViewProps {
   /** 表示中の階の GeoJSON（FeatureCollection） */
   floor: { type: 'FeatureCollection'; features: unknown[] };
   routeLines: LngLat[][];
+  /** 通行止めなどで通れない通路（赤の破線） */
+  blockedLines?: LngLat[][];
   markers: MapMarker[];
   trails?: { raw?: LngLat[]; corrected?: LngLat[] };
   /** 値が変わったときに fitBounds で表示範囲を合わせる */
@@ -119,7 +121,7 @@ export default function IndoorMapView(props: IndoorMapViewProps) {
   useEffect(() => {
     const map = mapRef.current;
     if (map && map.getSource('indoor')) updateData(map, props);
-  }, [props.floor, props.routeLines, props.markers, props.trails]);
+  }, [props.floor, props.routeLines, props.blockedLines, props.markers, props.trails]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -175,7 +177,7 @@ type Feature = {
 
 function addIndoorLayers(map: maplibregl.Map) {
   const empty = { type: 'FeatureCollection' as const, features: [] };
-  for (const id of ['indoor', 'route', 'trail-raw', 'trail-corrected', 'points']) {
+  for (const id of ['indoor', 'route', 'blocked', 'trail-raw', 'trail-corrected', 'points']) {
     if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: empty });
   }
   const polys: maplibregl.FilterSpecification = ['==', ['geometry-type'], 'Polygon'];
@@ -220,6 +222,7 @@ function addIndoorLayers(map: maplibregl.Map) {
     filter: ['==', ['get', 'type'], 'wall'],
     paint: { 'line-color': '#5F6368', 'line-width': ['interpolate', ['linear'], ['zoom'], 17, 1, 20, 3] },
   });
+  map.addLayer({ id: 'blocked', type: 'line', source: 'blocked', paint: { 'line-color': '#C5221F', 'line-width': 4, 'line-dasharray': [1.5, 1] } });
   map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-width': 9 } });
   map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#1A73E8', 'line-width': 5 } });
   map.addLayer({ id: 'trail-raw', type: 'line', source: 'trail-raw', paint: { 'line-color': '#D93025', 'line-width': 2, 'line-dasharray': [2, 1] } });
@@ -242,6 +245,10 @@ function updateData(map: maplibregl.Map, p: IndoorMapViewProps) {
   (map.getSource('route') as GeoJSONSource | undefined)?.setData({
     type: 'FeatureCollection',
     features: p.routeLines.filter((l) => l.length > 1).map((coordinates) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates } })),
+  });
+  (map.getSource('blocked') as GeoJSONSource | undefined)?.setData({
+    type: 'FeatureCollection',
+    features: (p.blockedLines ?? []).map((coordinates) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates } })),
   });
   const line = (c?: LngLat[]) => ({
     type: 'FeatureCollection' as const,

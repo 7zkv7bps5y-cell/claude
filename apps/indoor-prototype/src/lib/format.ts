@@ -26,6 +26,8 @@ export interface FacilityFile {
   defaultFloor: string;
   /** 補足説明（任意） */
   note?: string;
+  /** 公開版の番号と公開日時（サーバーから配信するときに付く。ファイルで作るときは省略可） */
+  version?: { versionNo: number; publishedAt: string };
 }
 
 /** フロア図の地物の種類 */
@@ -78,6 +80,8 @@ export interface GraphNode {
 }
 
 export interface GraphEdge {
+  /** 線のID（通行止めなどの規制で使う。施設内で重複不可。省略時は自動で付く） */
+  id?: string;
   from: string;
   to: string;
   /** 階をまたぐ線は stairs / escalator / elevator のいずれか */

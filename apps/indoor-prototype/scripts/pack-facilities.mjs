@@ -70,7 +70,12 @@ for (const folder of index?.facilities ?? []) {
     if (!isLngLat(n.coord)) errors.push(`${L('graph.json')}: 点「${n.id}」の coord は [経度, 緯度] で書いてください`);
     if (n.type === 'room' && !roomIds.has(n.room)) errors.push(`${L('graph.json')}: 点「${n.id}」の room「${n.room}」がフロア図にありません`);
   }
+  const edgeIds = new Set();
   for (const e of graph.edges ?? []) {
+    if (e.id !== undefined) {
+      if (edgeIds.has(e.id)) errors.push(`${L('graph.json')}: 線の id「${e.id}」が重複しています`);
+      edgeIds.add(e.id);
+    }
     const a = nodeById.get(e.from);
     const b = nodeById.get(e.to);
     if (!a || !b) {

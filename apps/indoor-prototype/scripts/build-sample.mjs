@@ -84,7 +84,7 @@ const node = (id, floor, xy, type, extra = {}) => {
   nodeIds.add(id);
   graph.nodes.push({ id, floor, coord: ll(xy), type, ...extra });
 };
-const edge = (from, to, type = 'walk', extra = {}) => graph.edges.push({ from, to, type, ...extra });
+const edge = (from, to, type = 'walk', extra = {}) => graph.edges.push({ id: `${from}~${to}`, from, to, type, ...extra });
 
 const floorsOut = {};
 for (const f of FLOORS) {
@@ -187,7 +187,8 @@ for (let i = 0; i + 1 < FLOORS.length; i++) {
 }
 
 const facility = {
-  id: 'sample-station-mall',
+  // サーバー（Supabase）の施設IDと同じ UUID
+  id: '00000000-0000-4000-8000-000000000002',
   name: '【サンプル】さんぷる駅ビル（架空）',
   sample: true,
   center: ll([50, 25]),
@@ -195,6 +196,7 @@ const facility = {
   floors: FLOORS,
   defaultFloor: 'B1',
   note: '架空の施設です。地下1階で駅（架空）と直結しています。',
+  version: { versionNo: 1, publishedAt: '2026-12-25T00:00:00.000Z' },
 };
 
 mkdirSync(join(OUT, 'floors'), { recursive: true });

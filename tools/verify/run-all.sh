@@ -33,6 +33,11 @@ echo "== アプリをビルド（Web版：サーバーなし／サーバーあ�
 (cd "$ROOT/apps/mobile" && EXPO_OFFLINE=1 EXPO_PUBLIC_SUPABASE_URL=http://localhost:8098 EXPO_PUBLIC_SUPABASE_KEY=sb_publishable_test \
   npx expo export --platform web --output-dir "$WORK/web-online" >/dev/null)
 
+echo "== 屋内マップ試作をビルド（Web版：サーバーなし／サーバーあり）"
+(cd "$ROOT/apps/indoor-prototype" && node scripts/pack-facilities.mjs >/dev/null && EXPO_OFFLINE=1 npx expo export --platform web --output-dir "$WORK/proto-standalone" >/dev/null)
+(cd "$ROOT/apps/indoor-prototype" && EXPO_OFFLINE=1 EXPO_PUBLIC_SUPABASE_URL=http://localhost:8098 EXPO_PUBLIC_SUPABASE_KEY=sb_publishable_test \
+  npx expo export --platform web --output-dir "$WORK/proto-online" >/dev/null)
+
 echo "== 検証用DBを起動（shim + migrations + seed）"
 chown postgres "$WORK"
 runuser -u postgres -- "$PGBIN/initdb" -D "$WORK/data" -U postgres -A trust -E UTF8 --locale=C.UTF-8 >/dev/null
@@ -40,11 +45,13 @@ runuser -u postgres -- "$PGBIN/pg_ctl" -D "$WORK/data" -o "-k $WORK -p $VERIFY_P
 export PGHOST=127.0.0.1 PGPORT=$VERIFY_PGPORT PGUSER=postgres PGDATABASE=postgres
 psql -X -q -v ON_ERROR_STOP=1 -f "$ROOT/supabase/local-shim/00_supabase_shim.sql"
 for f in "$ROOT"/supabase/migrations/*.sql; do psql -X -q -v ON_ERROR_STOP=1 -f "$f"; done
-psql -X -q -v ON_ERROR_STOP=1 -f "$ROOT/supabase/seed.sql"
+for s in "$ROOT"/supabase/seed*.sql; do psql -X -q -v ON_ERROR_STOP=1 -f "$s"; done
 
 echo "== サーバーを起動"
 node "$HERE/serve-static.mjs" "$WORK/web-standalone" 8099 >/dev/null 2>&1 & PIDS+=($!)
 node "$HERE/serve-static.mjs" "$WORK/web-online" 8097 >/dev/null 2>&1 & PIDS+=($!)
+node "$HERE/serve-static.mjs" "$WORK/proto-standalone" 8095 >/dev/null 2>&1 & PIDS+=($!)
+node "$HERE/serve-static.mjs" "$WORK/proto-online" 8096 >/dev/null 2>&1 & PIDS+=($!)
 node "$HERE/local-api.mjs" >/dev/null 2>&1 & PIDS+=($!)
 sleep 1
 
@@ -52,3 +59,7 @@ echo "== A. サーバーなし"
 (cd "$HERE" && node e2e-standalone.cjs "$OUT")
 echo "== B. サーバーあり"
 (cd "$HERE" && node e2e-online.cjs "$OUT")
+echo "== C. 屋内マップ試作：サーバーなし"
+(cd "$HERE" && node "$ROOT/apps/indoor-prototype/scripts/verify-web.cjs" http://localhost:8095/ "$OUT")
+echo "== D. 屋内マップ試作：サーバーあり"
+(cd "$HERE" && node e2e-prototype-online.cjs "$OUT")

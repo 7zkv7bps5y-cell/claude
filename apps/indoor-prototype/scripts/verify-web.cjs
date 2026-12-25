@@ -12,6 +12,11 @@ const check = (name, cond, detail = '') => {
   const page = await (await browser.newContext({ viewport: { width: 1100, height: 900 }, deviceScaleFactor: 1, locale: 'ja-JP' })).newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  const dialogs = [];
+  page.on('dialog', async (d) => {
+    dialogs.push(d.message());
+    await d.accept();
+  });
   const tileFails = new Set();
   page.on('requestfailed', (r) => {
     const h = new URL(r.url()).host;
@@ -26,6 +31,8 @@ const check = (name, cond, detail = '') => {
   const labels = await page.locator('.maplibregl-marker').allInnerTexts();
   check('M2. B1F の部屋名・設備・入口が地図上に表示される', labels.includes('スーパー・サンプル') && labels.includes('駅直結口') && labels.includes('EV'), labels.slice(0, 6).join(','));
   const attrib = await page.locator('.maplibregl-ctrl-attrib').innerText().catch(() => '');
+  const banner = await page.getByTestId('status-banner').innerText();
+  check('M0. 状態表示：規制情報は未取得のため「制限」、サーバー未設定', /規制情報：制限/.test(banner) && /サーバー未設定/.test(banner), banner.replace(/\n/g, ' | '));
   check('M3. 出典（地理院タイル）が表示される', /地理院タイル/.test(await page.locator('.maplibregl-ctrl-attrib').innerHTML()), attrib);
 
   // 階の切替
@@ -41,6 +48,7 @@ const check = (name, cond, detail = '') => {
   await page.getByTestId('route-card').waitFor();
   await page.waitForTimeout(1500);
   let card = (await page.getByTestId('route-card').innerText()).replace(/\n/g, ' | ');
+  check('R0. 規制情報が未取得（サーバーなし）のため、経路の前に「参考案内」の確認が出る', dialogs.length === 1 && /参考案内/.test(dialogs[0] ?? ''), dialogs.join(' / '));
   check('R1. 駅直結口 → 2F の店舗：B1 → 1F → 2F の案内（エスカレーター等で移動）', /B1F .*から出発/.test(card) && /1Fへ/.test(card) && /2Fへ/.test(card) && /到着/.test(card), card);
   await page.screenshot({ path: `${OUT}/p02-route-b1.png` });
   await page.getByRole('button', { name: '2Fの経路' }).click();

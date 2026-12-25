@@ -25,10 +25,26 @@ export interface FacilityApi {
 
 export type BundleSource = 'cache' | 'embedded';
 
-export interface StoredBundle {
-  bundle: FacilityBundle;
+export interface StoredBundle<T = FacilityBundle> {
+  bundle: T;
   savedAt: string;
 }
+
+/**
+ * 施設データの形式ごとの扱い方。既定は FacilityBundle（packages/core の形式）。
+ * 別の形式（例：屋内マップ試作のファイル形式）を保存するときは、その形式用のものを渡す。
+ */
+export interface BundleCodec<T> {
+  validate(data: unknown): { ok: true; bundle: T } | { ok: false; errors: string[] };
+  facilityId(bundle: T): string;
+  versionNo(bundle: T): number;
+}
+
+export const facilityBundleCodec: BundleCodec<FacilityBundle> = {
+  validate: validateBundle,
+  facilityId: (b) => b.facility.id,
+  versionNo: (b) => b.version.versionNo,
+};
 
 export interface RefreshReport {
   online: boolean;
@@ -41,27 +57,31 @@ const kBundle = (id: string) => `facility:${id}:bundle`;
 const kPrevBundle = (id: string) => `facility:${id}:bundle_prev`;
 const kRules = (id: string) => `facility:${id}:rules`;
 
-export class FacilityDataSync {
+export class FacilityDataSync<T = FacilityBundle> {
+  private readonly codec: BundleCodec<T>;
   constructor(
     private readonly kv: KeyValueStore,
     private readonly api: FacilityApi | null,
     readonly facilityId: string,
-    private readonly embedded: FacilityBundle | null,
+    private readonly embedded: T | null,
     private readonly now: () => Date = () => new Date(),
-  ) {}
+    codec?: BundleCodec<T>,
+  ) {
+    this.codec = codec ?? (facilityBundleCodec as unknown as BundleCodec<T>);
+  }
 
-  async loadBundle(): Promise<{ bundle: FacilityBundle; source: BundleSource; savedAt: string | null } | null> {
+  async loadBundle(): Promise<{ bundle: T; source: BundleSource; savedAt: string | null } | null> {
     const raw = await this.kv.getItem(kBundle(this.facilityId));
     if (raw) {
       try {
-        const stored = JSON.parse(raw) as StoredBundle;
-        const v = validateBundle(stored.bundle);
+        const stored = JSON.parse(raw) as StoredBundle<T>;
+        const v = this.codec.validate(stored.bundle);
         if (v.ok) return { bundle: v.bundle, source: 'cache', savedAt: stored.savedAt };
       } catch {
         // 壊れた保存データは無視して内蔵データにフォールバック
       }
     }
-    if (this.embedded && this.embedded.facility.id === this.facilityId) {
+    if (this.embedded && this.codec.facilityId(this.embedded) === this.facilityId) {
       return { bundle: this.embedded, source: 'embedded', savedAt: null };
     }
     return null;
@@ -98,22 +118,22 @@ export class FacilityDataSync {
         report.bundle = 'not_published';
       } else {
         const current = await this.loadBundle();
-        const currentNo = current?.source === 'cache' ? current.bundle.version.versionNo : -1;
+        const currentNo = current?.source === 'cache' ? this.codec.versionNo(current.bundle) : -1;
         if (remote.versionNo === currentNo) {
           report.bundle = 'up_to_date';
         } else {
           const data = await this.api.getBundle(this.facilityId);
-          const v = validateBundle(data);
+          const v = this.codec.validate(data);
           if (!v.ok) {
             report.bundle = 'invalid';
             report.errors.push(...v.errors);
-          } else if (v.bundle.facility.id !== this.facilityId) {
+          } else if (this.codec.facilityId(v.bundle) !== this.facilityId) {
             report.bundle = 'invalid';
             report.errors.push('別の施設のデータが返されました');
           } else {
             const prev = await this.kv.getItem(kBundle(this.facilityId));
             if (prev) await this.kv.setItem(kPrevBundle(this.facilityId), prev);
-            const stored: StoredBundle = { bundle: v.bundle, savedAt: this.now().toISOString() };
+            const stored: StoredBundle<T> = { bundle: v.bundle, savedAt: this.now().toISOString() };
             // 1回の書き込みで差し替える（途中で失敗しても古い版が残る）
             await this.kv.setItem(kBundle(this.facilityId), JSON.stringify(stored));
             report.bundle = 'updated';
